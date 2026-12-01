@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Downloader · Viralize{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Downloader</h1>
+  <p class="muted">Baixe um vídeo público do YouTube na qualidade que quiser, só o áudio, ou apenas um trecho.</p>
+</header>
+
+<form id="url-form" class="card url-form" autocomplete="off">
+  <label class="sr-only" for="url">Link do vídeo</label>
+  <input id="url" name="url" type="url" required placeholder="Cole o link do YouTube: https://www.youtube.com/watch?v=…">
+  <button class="btn btn-primary" type="submit" id="fetch-btn">{{ icon('search', 18) }}<span>Buscar</span></button>
+</form>
+<p id="url-error" class="alert alert-error" hidden></p>
+
+<section id="options" class="card options" hidden>
+  <div class="preview">
+    <div class="player-wrap"><div id="player"></div></div>
+    <div class="preview-meta">
+      <h2 id="v-title"></h2>
+      <p class="muted"><span id="v-channel"></span> · <span id="v-duration"></span></p>
+    </div>
+  </div>
+
+  <form id="dl-form" class="dl-form">
+    <fieldset class="field">
+      <legend>Formato</legend>
+      <div class="segmented" role="radiogroup">
+        <label><input type="radio" name="mode" value="video" checked><span>{{ icon('film', 16) }} Vídeo (MP4)</span></label>
+        <label><input type="radio" name="mode" value="audio"><span>{{ icon('music', 16) }} Somente áudio</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field" data-mode="video">
+      <label for="height">Qualidade</label>
+      <select id="height" name="height"></select>
+    </div>
+
+    <div class="field-row" data-mode="audio" hidden>
+      <div class="field">
+        <label for="audio_format">Formato do áudio</label>
+        <select id="audio_format" name="audio_format"></select>
+      </div>
+      <div class="field">
+        <label for="audio_bitrate">Qualidade</label>
+        <select id="audio_bitrate" name="audio_bitrate"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="use-range"> <span>Baixar apenas um trecho</span></label>
+      <div id="range" class="range" hidden>
+        <div class="field">
+          <label for="start">Início</label>
+          <div class="time-input">
+            <input id="start" name="start" inputmode="numeric" placeholder="00:00:00" pattern="[0-9:.,]*">
+            <button type="button" class="btn btn-ghost" data-mark="start" title="Usar o tempo atual do player">{{ icon('clock', 16) }}<span>Agora</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="end">Fim</label>
+          <div class="time-input">
+            <input id="end" name="end" inputmode="numeric" placeholder="00:00:00" pattern="[0-9:.,]*">
+            <button type="button" class="btn btn-ghost" data-mark="end" title="Usar o tempo atual do player">{{ icon('clock', 16) }}<span>Agora</span></button>
+          </div>
+        </div>
+        <p class="hint" id="range-info">Dê play no vídeo e use “Agora” para marcar o início e o fim.</p>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <p class="muted" id="estimate"></p>
+      <button class="btn btn-primary" type="submit" id="dl-btn">{{ icon('download', 18) }}<span>Baixar</span></button>
+    </div>
+    <p id="dl-error" class="alert alert-error" hidden></p>
+  </form>
+</section>
+
+<section id="jobs-section" hidden>
+  <h2 class="section-title">Downloads</h2>
+  <ul id="jobs" class="jobs"></ul>
+</section>
+
+<template id="job-tpl">
+  <li class="card job">
+    <div class="job-main">
+      <p class="job-title"></p>
+      <p class="job-label muted"></p>
+      <div class="progress"><div class="progress-bar"></div></div>
+      <p class="job-stage muted"></p>
+    </div>
+    <a class="btn btn-primary job-save" hidden>{{ icon('download', 18) }}<span>Salvar</span></a>
+  </li>
+</template>
+{% endblock %}
+{% block scripts %}
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="{{ url_for('static', path='js/downloader.js') }}"></script>
+{% endblock %}

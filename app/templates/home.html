@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<header class="page-header">
+  <h1>Ferramentas para criadores</h1>
+  <p class="muted">Escolha uma ferramenta para começar.</p>
+</header>
+<section class="tool-grid">
+  {% for tool in tools %}
+    {% if tool.available %}
+      <a class="tool-card" href="{{ tool.url }}">
+        <span class="tool-icon">{{ icon(tool.icon, 22) }}</span>
+        <h2>{{ tool.name }}</h2>
+        <p>{{ tool.description }}</p>
+      </a>
+    {% else %}
+      <div class="tool-card is-disabled">
+        <span class="tool-icon">{{ icon(tool.icon, 22) }}</span>
+        <h2>{{ tool.name }} <em class="soon">em breve</em></h2>
+        <p>{{ tool.description }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}
