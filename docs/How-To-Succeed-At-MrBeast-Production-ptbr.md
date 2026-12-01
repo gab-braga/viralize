@@ -1,6 +1,6 @@
 # Como Ter Sucesso na MrBeast Production
 
-> Tradução para o português (Brasil) do manual interno *"How to Succeed in MrBeast Production"*, escrito por Jimmy Donaldson (MrBeast). O tom informal, as gírias e os palavrões do original foram mantidos. As imagens foram extraídas do PDF original e estão na pasta `mrbeast-imagens/`.
+> Tradução para o português (Brasil) do manual interno _"How to Succeed in MrBeast Production"_, escrito por Jimmy Donaldson (MrBeast). O tom informal, as gírias e os palavrões do original foram mantidos. As imagens foram extraídas do PDF original e estão na pasta `images/mrbeast/`.
 
 ---
 
@@ -44,7 +44,7 @@ Agora, se você está na produção ou no criativo, pode estar se perguntando: p
 
 Agora vamos para a segunda métrica que importa: **AVD**. É quanto tempo, em média, as pessoas assistem a um determinado vídeo. O legal do YouTube é que eles nos dão gráficos superdetalhados de cada vídeo que mostram o segundo exato em que perdemos um espectador, em cada vídeo.
 
-![Gráfico de retenção de público de um vídeo do canal](mrbeast-imagens/pagina-06-1.png)
+![Gráfico de retenção de público de um vídeo do canal](images/mrbeast/pagina-06-1.png)
 
 Tá vendo essa linha azul na imagem acima? Ela representa a atenção das 60 milhões de pessoas que clicaram neste vídeo. É doido, mas conseguimos ver exatamente quando cada pessoa que clicou neste vídeo saiu dele. Como em quase todo vídeo do YouTube, o primeiro minuto é onde há mais perda (vai lá conferir). É por isso que a gente surta tanto com o primeiro minuto e vai muito além para deixá-lo o melhor que a gente conseguir, caramba. Neste vídeo em particular, perdemos 21 milhões de espectadores no primeiro minuto (o que, surpreendentemente, comparado a outros canais, está acima da média), e poderia ter sido muito pior. Digamos que o começo do vídeo não estivesse bem iluminado, que eu não tivesse correspondido às expectativas do clickbait, que eu não tivesse planejado o que ia falar e que não tivéssemos colocado coisas interessantes logo no primeiro minuto de conteúdo: teríamos perdido bem menos que 21 milhões de pessoas. Porque o vídeo nem teria chegado a 21 milhões de views kkk. Mas se as views fossem hipoteticamente fixas, então, em vez de ainda ter 39 milhões de espectadores na marca de 1 minuto, seria algo mais perto de 20 milhões. **O primeiro minuto de cada vídeo é o minuto mais importante de cada vídeo.**
 
@@ -58,9 +58,10 @@ Os parágrafos acima são o motivo pelo qual você vai nos ouvir perguntar em qu
 
 E, já que estamos falando de gráficos de retenção, aqui vai um visual legal:
 
-![Guia do YouTube sobre o formato do gráfico de retenção](mrbeast-imagens/pagina-09-1.png)
+![Guia do YouTube sobre o formato do gráfico de retenção](images/mrbeast/pagina-09-1.png)
 
-> *Tradução do texto da imagem:* O formato do gráfico de retenção de público pode te dizer quais partes do seu vídeo são mais e menos interessantes para os espectadores.
+> _Tradução do texto da imagem:_ O formato do gráfico de retenção de público pode te dizer quais partes do seu vídeo são mais e menos interessantes para os espectadores.
+>
 > - **Linha plana:** os espectadores estão assistindo àquela parte do vídeo do início ao fim.
 > - **Quedas graduais:** os espectadores estão perdendo o interesse ao longo do tempo. Todos os vídeos do YouTube geralmente vão caindo durante a reprodução.
 > - **Picos:** aparecem quando mais espectadores estão assistindo, reassistindo ou compartilhando aquelas partes do vídeo.
@@ -76,7 +77,7 @@ Outra coisa não rastreável sobre viralização que eu gostaria que você soube
 
 Nesta próxima parte, quero escrever sobre criar conteúdo de fato. Não vou falar de nenhum sistema de produção específico, porque a forma como tocamos esta produção muda quase todo ano haha. Só quero passar adiante coisas em que vejo pessoas novas falharem com frequência e, em geral, o que eu quero. Nossos vídeos são difíceis, e se você pegasse a dificuldade dos nossos vídeos e traçasse uma linha de tendência ao longo do tempo, veria que eles só estão ficando mais difíceis. É por isso que eu quero os melhores do mundo e pessoas obcecadas. Se você não está crescendo, uma hora a dificuldade dos vídeos vai te ultrapassar. Seja na produção, no criativo, na câmera ou na edição, quero que você seja obcecado por YouTube. Largue a Netflix e o Hulu e assista a muito YouTube; sem sombra de dúvida, na minha cabeça, isso vai te deixar mais bem-sucedido aqui. Quanto mais investido você estiver no nosso mundo no YouTube, mais vai entender tendências, como podemos nos destacar e ser mais originais, o que poderíamos fazer melhor etc. Você também deveria realmente tentar assistir a todos os vídeos do MrBeast em todos os canais. (Parece óbvio, mas perguntei para várias pessoas esta semana o que acharam do vídeo de games da semana passada e nenhuma tinha visto.)
 
-Além de aprender assistindo ao YouTube, eu adoraria que você lesse **"A Meta"** (*The Goal*), se ainda não leu. Eu costumava fazer todo mundo ler. Sei que gargalos são óbvios e às vezes vai parecer que estou falando com crianças de 10 anos, mas simplesmente não saber e não entender algo tão simples quanto gargalos já fodeu um monte de vídeos. Todos vocês deveriam entender profundamente o fluxo de trabalho desde quando um vídeo entra no calendário até quando ele é gravado. Eu não tenho o melhor histórico em montar o calendário de gravações com muita antecedência e cumpri-lo. Digamos que você esteja na produção e um vídeo para o qual você foi designado seja marcado para daqui a 45 dias. Muita coisa precisa acontecer antes que você possa começar a trabalhar nele. As grandes provavelmente seriam: você precisa de um esboço da thumbnail e de alguém do criativo da sua equipe para escrever o vídeo. **NÃO** vá até eles e diga só "preciso do criativo, me avisa quando ficar pronto" e "preciso de uma thumbnail, me avisa quando ficar pronta". É isso que a maioria das pessoas faz e é um dos motivos pelos quais falhamos tanto. Quero que você olhe nos olhos deles e diga que eles são o gargalo, e vá um passo além e explique por que eles são o gargalo, para que vocês dois fiquem na mesma página.
+Além de aprender assistindo ao YouTube, eu adoraria que você lesse **"A Meta"** (_The Goal_), se ainda não leu. Eu costumava fazer todo mundo ler. Sei que gargalos são óbvios e às vezes vai parecer que estou falando com crianças de 10 anos, mas simplesmente não saber e não entender algo tão simples quanto gargalos já fodeu um monte de vídeos. Todos vocês deveriam entender profundamente o fluxo de trabalho desde quando um vídeo entra no calendário até quando ele é gravado. Eu não tenho o melhor histórico em montar o calendário de gravações com muita antecedência e cumpri-lo. Digamos que você esteja na produção e um vídeo para o qual você foi designado seja marcado para daqui a 45 dias. Muita coisa precisa acontecer antes que você possa começar a trabalhar nele. As grandes provavelmente seriam: você precisa de um esboço da thumbnail e de alguém do criativo da sua equipe para escrever o vídeo. **NÃO** vá até eles e diga só "preciso do criativo, me avisa quando ficar pronto" e "preciso de uma thumbnail, me avisa quando ficar pronta". É isso que a maioria das pessoas faz e é um dos motivos pelos quais falhamos tanto. Quero que você olhe nos olhos deles e diga que eles são o gargalo, e vá um passo além e explique por que eles são o gargalo, para que vocês dois fiquem na mesma página.
 
 > "Tyler, você é o meu gargalo. Tenho 45 dias para fazer este vídeo acontecer e não posso começar a trabalhar nele até saber qual é o conteúdo do vídeo. Preciso que você confirme que entende que isso é importante e precisamos definir uma data para quando o criativo vai ficar pronto."
 
@@ -90,7 +91,7 @@ Quero muito que a gente veja produzir como um trabalho de equipe, não algo solo
 
 ### FALE OS PONTOS NEGATIVOS
 
-O título já diz tudo. Não diga só para as pessoas da sua equipe ou para mim por que algo é bom. É infinitamente mais valioso nos dizer por que não é bom. *ACHEI O CASTELO QUE A GENTE PRECISA PRO VÍDEO!* Mas ele está reservado o ano todo, está acima do orçamento e alguém morreu lá semana passada.
+O título já diz tudo. Não diga só para as pessoas da sua equipe ou para mim por que algo é bom. É infinitamente mais valioso nos dizer por que não é bom. _ACHEI O CASTELO QUE A GENTE PRECISA PRO VÍDEO!_ Mas ele está reservado o ano todo, está acima do orçamento e alguém morreu lá semana passada.
 
 ### A culpa é sua, acompanhe o fornecedor
 
@@ -168,9 +169,9 @@ Obviamente cada um tem seu papel na empresa e, sinceramente, se você consegue l
 
 O YouTube tem um recurso que compara o desempenho de um novo upload com os 9 vídeos anteriores e mostra como as views se classificam na primeira hora, duas horas, três horas, 4 horas etc. É assim que ele se parece:
 
-![Ranking de desempenho de um vídeo comparado aos 9 anteriores (1)](mrbeast-imagens/pagina-21-1.png)
+![Ranking de desempenho de um vídeo comparado aos 9 anteriores (1)](images/mrbeast/pagina-21-1.png)
 
-![Ranking de desempenho de um vídeo comparado aos 9 anteriores (2)](mrbeast-imagens/pagina-22-1.png)
+![Ranking de desempenho de um vídeo comparado aos 9 anteriores (2)](images/mrbeast/pagina-22-1.png)
 
 Então, se você ouvir alguém perguntar qual foi a posição de um vídeo "de 10", é isso que estão perguntando.
 
@@ -212,15 +213,15 @@ Me empolgar. O objetivo do nosso conteúdo é me empolgar. Isso pode soar estran
 
 Como eu disse no começo, as métricas com as quais você se importa em relação à viralização são CTR, AVD e AVP. Se você quer saber se o conteúdo de um vídeo é bom, é só olhar a AVD e a AVP do vídeo depois de publicado. Porque, com base em quanto tempo as pessoas assistiram e em que porcentagem do vídeo viram, dá para ver claramente se gostaram. Para mostrar isso na prática, abaixo estão os dados de retenção de dois vídeos diferentes do canal, com duração quase idêntica. (Todos os dados de AVD e AVP que eu compartilhar serão do primeiro dia, para comparar maçã com maçã; se você não sabe o que isso significa, tudo bem, é mais para o caso de o Mario pôr as mãos nisto haha.) Um vídeo tem 120 milhões de views e o outro só 45 milhões. Olhe esses números de retenção e veja se consegue adivinhar qual teve o triplo de views.
 
-![Retenção do vídeo A: AVD 5:58, AVP 49,9%](mrbeast-imagens/pagina-28-1.png)
+![Retenção do vídeo A: AVD 5:58, AVP 49,9%](images/mrbeast/pagina-28-1.png)
 
-![Retenção do vídeo B: AVD 7:36, AVP 68,3%](mrbeast-imagens/pagina-28-2.png)
+![Retenção do vídeo B: AVD 7:36, AVP 68,3%](images/mrbeast/pagina-28-2.png)
 
 A resposta é a imagem de baixo. Em média, as pessoas assistiram a esse vídeo 1 minuto e 38 segundos a mais do que o outro vídeo de mesma duração!! É CLARO QUE ELE TEVE O TRIPLO DE VIEWS, ESTÁ CLARO COMO O DIA PARA O YOUTUBE QUE AS PESSOAS GOSTARAM MUITO MAIS DESTE VÍDEO! Para seus vídeos irem bem, você precisa deixar a AVD e a AVP deles o mais alto possível. Quanto mais tempo as pessoas assistem, melhor o vídeo vai. É por isso que sou tão chato com cada segundo de conteúdo. Fisgue as pessoas no começo do vídeo, faça a transição para uma história incrível na qual elas estejam investidas, não tenha momentos parados e depois tenha um desfecho satisfatório no fim do vídeo, com um final abrupto.
 
 ### Formatos
 
-Uma forma de aumentar a retenção de um vídeo é ter um bom formato para ele seguir. Vamos usar nossa série popular "o último a sair" como exemplo. Esses vídeos vão bem por vários motivos, mas um em particular é o desfecho no final. Quando você começa a assistir a um "último a sair", fica investido no progresso e no desafio. Você quer muito ver quem sai do círculo por último e ganha os US$ 100.000. Felizmente, o vencedor só é revelado no fim do vídeo, então, desde que não deixemos o vídeo chato pra caramba, as pessoas têm grande chance de ficar até o fim. **Desfechos fortes no fim dos vídeos aumentam a retenção.** Mas, obviamente, "o último a sair" não é nosso único formato. Outro exemplo de formato é o que gosto de chamar de **escadinha** (*stair stepping*). Um bom exemplo é "Comprei o Maior Fogo de Artifício do Mundo": esse vídeo abre mostrando todos os fogos e depois acendendo um fogo de US$ 1, depois um de US$ 10, depois US$ 50, depois US$ 375, depois US$ 1.000, depois US$ 10.000, aí fizemos um pouco de conteúdo, depois US$ 40.000, US$ 100.000 e então o recorde mundial. Conforme você avança no vídeo, as apostas ficam mais altas. O desfecho do recorde mundial está no final, e é um formato tão bonito que permite que você desvie se quiser, desde que as coisas fiquem progressivamente mais legais. Eu amo pra caralho a escadinha. Outro formato seriam os vídeos em que sou perseguido, como caçador de recompensas, militares, FBI. Assim como nos desafios de "o último a sair", você só sabe o resultado no fim do vídeo. Vão me pegar? Vou escapar? Tem que assistir até o fim.
+Uma forma de aumentar a retenção de um vídeo é ter um bom formato para ele seguir. Vamos usar nossa série popular "o último a sair" como exemplo. Esses vídeos vão bem por vários motivos, mas um em particular é o desfecho no final. Quando você começa a assistir a um "último a sair", fica investido no progresso e no desafio. Você quer muito ver quem sai do círculo por último e ganha os US$ 100.000. Felizmente, o vencedor só é revelado no fim do vídeo, então, desde que não deixemos o vídeo chato pra caramba, as pessoas têm grande chance de ficar até o fim. **Desfechos fortes no fim dos vídeos aumentam a retenção.** Mas, obviamente, "o último a sair" não é nosso único formato. Outro exemplo de formato é o que gosto de chamar de **escadinha** (_stair stepping_). Um bom exemplo é "Comprei o Maior Fogo de Artifício do Mundo": esse vídeo abre mostrando todos os fogos e depois acendendo um fogo de US$ 1, depois um de US$ 10, depois US$ 50, depois US$ 375, depois US$ 1.000, depois US$ 10.000, aí fizemos um pouco de conteúdo, depois US$ 40.000, US$ 100.000 e então o recorde mundial. Conforme você avança no vídeo, as apostas ficam mais altas. O desfecho do recorde mundial está no final, e é um formato tão bonito que permite que você desvie se quiser, desde que as coisas fiquem progressivamente mais legais. Eu amo pra caralho a escadinha. Outro formato seriam os vídeos em que sou perseguido, como caçador de recompensas, militares, FBI. Assim como nos desafios de "o último a sair", você só sabe o resultado no fim do vídeo. Vão me pegar? Vou escapar? Tem que assistir até o fim.
 
 Ao longo da história deste canal, passamos por muitos formatos. Um grande, lá atrás, era "doando para streamers da Twitch", e as pessoas amavam. Eu entrava em lives aleatórias e doava US$ 10 mil para um streamer para ver como ele reagia. No total, fizemos uns 12 desses e, quando parei, as pessoas ainda imploravam por mais, e isso porque, como diz o Steve Jobs, as pessoas não sabem o que querem. O espectador pode achar que quer um formato para sempre, mas não quer. Ele quer coisas novas e frescas (isso é evidente, porque todo canal que requenta formatos por anos sempre morre). É por isso que estou constantemente abandonando formatos em troca de novos. O ideal é que dois vídeos do mesmo formato não saiam um atrás do outro; eu gostaria de vários vídeos diferentes entre eles, se possível.
 
@@ -228,9 +229,9 @@ Ao longo da história deste canal, passamos por muitos formatos. Um grande, lá 
 
 Aqui estão capturas de tela do painel. (A Europa tem uma % grande, mas ela é dividida por países, então não parece.)
 
-![Principais países por visualizações nos últimos 28 dias](mrbeast-imagens/pagina-30-1.png)
+![Principais países por visualizações nos últimos 28 dias](images/mrbeast/pagina-30-1.png)
 
-![Idade e gênero do público nos últimos 28 dias](mrbeast-imagens/pagina-31-1.png)
+![Idade e gênero do público nos últimos 28 dias](images/mrbeast/pagina-31-1.png)
 
 Nosso conteúdo é consumido por todo mundo a esta altura. Crianças assistem aos vídeos com a mãe, embora nossa audiência feminina seja de só 30%. Isso ainda é um volume de views de 9 dígitos por mês vindo de mulheres, e é no mundo todo (mas não tão no mundo todo: mais de 50% ainda são Estados Unidos e Europa). Mas, apesar de tudo isso, no fundo, se eu tivesse que descrever, diria que o espectador médio do MrBeast é **um adolescente que curte memes e gosta de videogame**.
 
@@ -242,11 +243,11 @@ Se você vai trabalhar para a marca Beast, deveria ser fã da marca Beast. Muito
 
 Se você assiste a muito YouTube, provavelmente já percebeu que, quando alguém faz uma publi, ela é chata e parece que a pessoa está lendo um roteiro. Nós temos uma abordagem diferente para publis: gostamos de integrá-las ao conteúdo para que não destruam nossa retenção e aumentem a conversão. Lembra que eu disse que conseguimos ver o momento exato em que os espectadores saem dos nossos vídeos? Aqui está um gráfico de retenção de quando fazíamos publis do jeito antigo.
 
-![Retenção com publi no formato antigo: a seta marca a cratera](mrbeast-imagens/pagina-32-1.png)
+![Retenção com publi no formato antigo: a seta marca a cratera](images/mrbeast/pagina-32-1.png)
 
 Repare na cratera onde está a publi: isso significa que as pessoas pularam e também saíram do vídeo. Agora aqui está um gráfico de retenção com uma publi no estilo novo.
 
-![Retenção com publi no formato novo](mrbeast-imagens/pagina-33-1.png)
+![Retenção com publi no formato novo](images/mrbeast/pagina-33-1.png)
 
 A queda é bem menos dramática e, na maior parte, algo com que consigo conviver para ajudar a financiar os vídeos. **PUBLIS SÃO CONTEÚDO!** E, quando tratadas como tal, aumentam a retenção. Precisamos torná-las divertidas. Além disso, curiosidade: o último CEO que patrocinou um vídeo disse que o retorno foi 1,7x o retorno que eles têm num anúncio na final do campeonato da NFL. Ele disse que, com um comercial da NFL, você tem um pico gigante de clientes no primeiro dia e depois some para sempre, enquanto, com uma publi com a gente, você tem um pico enorme por alguns dias, depois estabiliza e aí tem um novo pico quando publicamos de novo (porque, depois de assistir ao vídeo novo, as pessoas voltam e assistem ao vídeo anterior), e, mesmo depois disso, nossos vídeos costumam ter mais de um milhão de views por mês durante anos. Ou seja, um monte de clientes residuais.
 
