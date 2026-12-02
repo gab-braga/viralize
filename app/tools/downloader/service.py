@@ -1,6 +1,5 @@
 """Download de vídeo/áudio do YouTube, completo ou de um intervalo."""
 
-import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -8,10 +7,18 @@ from typing import Any
 import yt_dlp
 from yt_dlp.utils import download_range_func
 
-from app.core.ffmpeg import ffmpeg_exe
+from app.core.ffmpeg import run_ffmpeg
 from app.core.jobs import Job, JobError
 from app.core.timeutils import format_timestamp, parse_timestamp
-from app.core.youtube import base_options, fetch_info, friendly_error, safe_filename, validate_url
+from app.core.youtube import (
+    base_options,
+    downloaded_file,
+    fetch_info,
+    friendly_error,
+    safe_filename,
+    validate_url,
+    video_format_options,
+)
 
 AUDIO_FORMATS = {
     "mp3": {"label": "MP3", "ext": "mp3", "args": ["-c:a", "libmp3lame"]},
@@ -135,13 +142,7 @@ def run_download(job: Job, req: DownloadRequest) -> None:
     opts["postprocessor_hooks"] = [_postprocessor_hook(job)]
 
     if req.mode == "video":
-        h = req.height
-        if h:
-            opts["format"] = f"bv*[height<={h}]+ba/b[height<={h}]/bv*+ba/b"
-        else:
-            opts["format"] = "bv*+ba/b"
-        opts["format_sort"] = ["res", "fps", "vcodec:h264", "acodec:m4a"]
-        opts["merge_output_format"] = "mp4"
+        opts.update(video_format_options(req.height))
         opts["outtmpl"] = str(job.dir / "video.%(ext)s")
     else:
         opts["format"] = "ba/b"
@@ -162,7 +163,7 @@ def run_download(job: Job, req: DownloadRequest) -> None:
         except yt_dlp.utils.DownloadError as exc:
             raise JobError(friendly_error(exc)) from exc
 
-    downloaded = _downloaded_path(result, job.dir)
+    downloaded = downloaded_file(result, job.dir)
 
     if req.mode == "audio":
         downloaded = _convert_audio(job, downloaded, req, info)
@@ -177,32 +178,17 @@ def run_download(job: Job, req: DownloadRequest) -> None:
     job.update(file_path=downloaded, download_name=f"{name}{downloaded.suffix}")
 
 
-def _downloaded_path(result: dict[str, Any], folder: Path) -> Path:
-    for item in result.get("requested_downloads") or []:
-        path = item.get("filepath")
-        if path and Path(path).exists():
-            return Path(path)
-    files = [p for p in folder.iterdir() if p.is_file() and not p.name.endswith((".part", ".ytdl"))]
-    if not files:
-        raise JobError("O download terminou sem gerar arquivo.")
-    return max(files, key=lambda p: p.stat().st_size)
-
-
 def _convert_audio(job: Job, source: Path, req: DownloadRequest, info: dict[str, Any]) -> Path:
     job.update(stage=f"Convertendo para {AUDIO_FORMATS[req.audio_format]['label']}", progress=None)
     fmt = AUDIO_FORMATS[req.audio_format]
     target = job.dir / f"audio.{fmt['ext']}"
-    cmd = [
-        ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
+    run_ffmpeg([
         "-i", str(source), "-vn",
         *fmt["args"], "-b:a", f"{req.audio_bitrate}k",
         "-metadata", f"title={info.get('title') or ''}",
         "-metadata", f"artist={info.get('channel') or info.get('uploader') or ''}",
         str(target),
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if proc.returncode != 0:
-        raise JobError(f"Falha ao converter o áudio: {proc.stderr.strip()[-300:]}")
+    ], "converter o áudio")
     source.unlink(missing_ok=True)
     return target
 

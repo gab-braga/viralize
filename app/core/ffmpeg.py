@@ -2,6 +2,7 @@
 
 import os
 import shutil
+import subprocess
 
 from .config import BIN_DIR
 
@@ -39,3 +40,13 @@ def setup_ffmpeg() -> str:
 
 def ffmpeg_exe() -> str:
     return setup_ffmpeg()
+
+
+def run_ffmpeg(args: list[str], action: str) -> None:
+    """Executa o ffmpeg; em caso de falha levanta JobError com o fim do stderr."""
+    from .jobs import JobError
+
+    cmd = [ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", *args]
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise JobError(f"Falha ao {action}: {proc.stderr.strip()[-300:]}")

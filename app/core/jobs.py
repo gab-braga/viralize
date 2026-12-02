@@ -31,7 +31,8 @@ class Job:
     file_path: Path | None = None
     download_name: str | None = None
     created_at: float = field(default_factory=time.time)
-    meta: dict[str, Any] = field(default_factory=dict)
+    meta: dict[str, Any] = field(default_factory=dict)  # dados públicos (vão para a API)
+    files: dict[str, Path] = field(default_factory=dict)  # arquivos extras servidos pela ferramenta
 
     @property
     def dir(self) -> Path:

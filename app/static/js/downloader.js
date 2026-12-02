@@ -4,48 +4,7 @@
   const dlForm = $("#dl-form");
   const state = { info: null, url: null, player: null, ytReady: false };
 
-  // ---------- utilitários ----------
-  const fmtTime = (sec) => {
-    sec = Math.max(0, Math.round(sec));
-    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
-  };
-  const parseTime = (text) => {
-    text = (text || "").trim().replace(",", ".");
-    if (!text) return null;
-    const parts = text.split(":").map(Number);
-    if (parts.length > 3 || parts.some((n) => Number.isNaN(n) || n < 0)) return NaN;
-    return parts.reduce((acc, n) => acc * 60 + n, 0);
-  };
-  const fmtSize = (bytes) => {
-    if (!bytes) return "";
-    const units = ["B", "KB", "MB", "GB"];
-    let i = 0;
-    while (bytes >= 1024 && i < units.length - 1) { bytes /= 1024; i++; }
-    return `${bytes.toFixed(i > 1 ? 1 : 0)} ${units[i]}`;
-  };
-  const showError = (el, msg) => { el.textContent = msg; el.hidden = !msg; };
-
-  async function api(path, body) {
-    const res = await fetch(path, body ? {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    } : undefined);
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const detail = Array.isArray(data.detail) ? data.detail.map((d) => d.msg).join("; ") : data.detail;
-      throw new Error(detail || `Erro ${res.status}`);
-    }
-    return data;
-  }
-
-  function setLoading(btn, loading, text) {
-    btn.disabled = loading;
-    const span = btn.querySelector("span");
-    if (!btn.dataset.text) btn.dataset.text = span.textContent;
-    span.textContent = loading ? text : btn.dataset.text;
-  }
+  const { fmtTime, parseTime, fmtSize, showError, api, setLoading, pollJob } = window.VZ;
 
   // ---------- player do YouTube (para marcar o trecho) ----------
   window.onYouTubeIframeAPIReady = () => { state.ytReady = true; if (state.info) loadPlayer(state.info); };
@@ -215,7 +174,7 @@
     $("#jobs").prepend(li);
     $("#jobs-section").hidden = false;
     renderJob(li, job);
-    poll(li, job.id);
+    pollJob(`/api/downloader/jobs/${job.id}`, (j) => renderJob(li, j));
   }
 
   function renderJob(li, job) {
@@ -236,17 +195,5 @@
     } else {
       stage.textContent = job.progress != null ? `${job.stage} · ${Math.round(job.progress)}%` : `${job.stage}…`;
     }
-  }
-
-  async function poll(li, id) {
-    try {
-      const job = await api(`/api/downloader/jobs/${id}`);
-      renderJob(li, job);
-      if (job.status === "done" || job.status === "error") return;
-    } catch (err) {
-      renderJob(li, { status: "error", error: err.message });
-      return;
-    }
-    setTimeout(() => poll(li, id), 1000);
   }
 })();

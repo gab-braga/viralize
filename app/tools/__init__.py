@@ -13,8 +13,8 @@ TOOLS = [
         "slug": "shorts",
         "name": "Cortes para Shorts",
         "description": "A IA encontra os melhores trechos de um vídeo e gera cortes prontos para Shorts.",
-        "url": "#",
+        "url": "/shorts",
         "icon": "scissors",
-        "available": False,
+        "available": True,
     },
 ]

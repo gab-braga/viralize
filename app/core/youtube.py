@@ -3,6 +3,7 @@
 import logging
 import re
 import shutil
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
@@ -102,6 +103,32 @@ def fetch_info(url: str, ydl: yt_dlp.YoutubeDL | None = None) -> dict[str, Any]:
     if info.get("live_status") in ("is_live", "is_upcoming", "post_live"):
         raise JobError("Transmissões ao vivo ou agendadas não são suportadas.")
     return info
+
+
+def video_format_options(height: int | None) -> dict[str, Any]:
+    """Opções do yt-dlp para vídeo MP4 até `height` (None = melhor disponível)."""
+    if height:
+        fmt = f"bv*[height<={height}]+ba/b[height<={height}]/bv*+ba/b"
+    else:
+        fmt = "bv*+ba/b"
+    return {
+        "format": fmt,
+        # Maior resolução/fps primeiro; no empate, H.264 + AAC (mais compatível).
+        "format_sort": ["res", "fps", "vcodec:h264", "acodec:m4a"],
+        "merge_output_format": "mp4",
+    }
+
+
+def downloaded_file(result: dict[str, Any], folder: Path) -> Path:
+    """Caminho do arquivo gerado por `process_ie_result(download=True)`."""
+    for item in result.get("requested_downloads") or []:
+        path = item.get("filepath")
+        if path and Path(path).exists():
+            return Path(path)
+    files = [p for p in folder.iterdir() if p.is_file() and not p.name.endswith((".part", ".ytdl"))]
+    if not files:
+        raise JobError("O download terminou sem gerar arquivo.")
+    return max(files, key=lambda p: p.stat().st_mtime)
 
 
 def safe_filename(name: str, max_len: int = 120) -> str:

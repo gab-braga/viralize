@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Cortes para Shorts · Viralize{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Cortes para Shorts</h1>
+  <p class="muted">A IA transcreve o vídeo, encontra os momentos com mais potencial viral e entrega os cortes prontos, com título, descrição e nota.</p>
+</header>
+
+{% if not has_key %}
+<p class="alert alert-error">Configure <code>OPENAI_API_KEY</code> no arquivo <code>.env</code> e reinicie o servidor para usar esta ferramenta.</p>
+{% endif %}
+
+<form id="shorts-form" class="card shorts-form" autocomplete="off">
+  <div class="field">
+    <label for="url">Link do vídeo</label>
+    <input id="url" name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…">
+  </div>
+  <div class="shorts-params">
+    <div class="field">
+      <label for="count">Quantidade de cortes</label>
+      <input id="count" name="count" type="number" min="1" max="10" value="5" required>
+    </div>
+    <div class="field">
+      <label for="min_duration">Duração mínima (s)</label>
+      <input id="min_duration" name="min_duration" type="number" min="5" max="170" value="20" required>
+    </div>
+    <div class="field">
+      <label for="max_duration">Duração máxima (s)</label>
+      <input id="max_duration" name="max_duration" type="number" min="10" max="180" value="60" required>
+    </div>
+    <div class="field">
+      <label for="height">Qualidade do vídeo</label>
+      <select id="height" name="height">
+        {% for q in qualities %}
+          <option value="{{ q or '' }}" {% if q == 1080 %}selected{% endif %}>{{ ("até " ~ q ~ "p") if q else "Melhor disponível" }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="submit-row">
+    <p class="muted">Modelo: {{ model }} · transcrição: Whisper</p>
+    <button class="btn btn-primary" type="submit" id="go-btn" {% if not has_key %}disabled{% endif %}>{{ icon('scissors', 18) }}<span>Gerar cortes</span></button>
+  </div>
+  <p id="form-error" class="alert alert-error" hidden></p>
+</form>
+
+<section id="progress" class="card progress-card" hidden>
+  <div class="progress-head">
+    <div>
+      <p class="job-title" id="p-title">Processando…</p>
+      <p class="muted job-label" id="p-label"></p>
+    </div>
+  </div>
+  <ol class="steps" id="steps">
+    <li data-step="0"><span class="step-dot"></span>Baixar áudio</li>
+    <li data-step="1"><span class="step-dot"></span>Transcrever</li>
+    <li data-step="2"><span class="step-dot"></span>Analisar com IA</li>
+    <li data-step="3"><span class="step-dot"></span>Cortar vídeos</li>
+  </ol>
+  <div class="progress"><div class="progress-bar"></div></div>
+  <p class="muted job-stage" id="p-stage"></p>
+  <p id="p-error" class="alert alert-error" hidden></p>
+</section>
+
+<section id="results" hidden>
+  <div class="results-head">
+    <h2 class="section-title" id="r-title">Cortes</h2>
+  </div>
+  <div class="clips" id="clips"></div>
+</section>
+
+<template id="clip-tpl">
+  <article class="card clip">
+    <div class="clip-media"><video controls preload="metadata"></video></div>
+    <div class="clip-body">
+      <div class="clip-top">
+        <span class="score"></span>
+        <span class="clip-time muted"></span>
+      </div>
+      <h3 class="clip-title"></h3>
+      <p class="clip-reason"></p>
+      <div class="clip-text">
+        <p class="clip-desc"></p>
+        <p class="clip-tags"></p>
+      </div>
+      <div class="clip-actions">
+        <a class="btn btn-primary clip-download">{{ icon('download', 18) }}<span>Baixar</span></a>
+        <button type="button" class="btn btn-ghost" data-copy="title"><span>Copiar título</span></button>
+        <button type="button" class="btn btn-ghost" data-copy="desc"><span>Copiar descrição</span></button>
+      </div>
+    </div>
+  </article>
+</template>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/shorts.js') }}"></script>
+{% endblock %}
