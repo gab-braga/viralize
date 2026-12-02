@@ -5,9 +5,8 @@
 
   // Etapa da interface a partir do texto de estágio enviado pelo backend.
   const stepOf = (stage = "") => {
-    if (/^(Cortando|Finalizando|Concluído)/.test(stage)) return 3;
-    if (/^Analisando/.test(stage)) return 2;
-    if (/^(Preparando|Transcrevendo)/.test(stage)) return 1;
+    if (/^(Cortando|Finalizando|Concluído)/.test(stage)) return 2;
+    if (/^Analisando/.test(stage)) return 1;
     return 0;
   };
 
@@ -52,7 +51,7 @@
     if (job.meta?.title) $("#p-title").textContent = job.meta.title;
     if (job.label) $("#p-label").textContent = job.label;
 
-    const current = job.status === "done" ? 4 : stepOf(job.stage);
+    const current = job.status === "done" ? 3 : stepOf(job.stage);
     document.querySelectorAll("#steps li").forEach((li) => {
       const step = Number(li.dataset.step);
       li.className = step < current ? "is-done" : step === current ? (job.status === "error" ? "is-error" : "is-active") : "";

@@ -4,7 +4,7 @@
 {% block content %}
 <header class="page-header">
   <h1>Cortes para Shorts</h1>
-  <p class="muted">A IA transcreve o vídeo, encontra os momentos com mais potencial viral e entrega os cortes prontos, com título, descrição e nota.</p>
+  <p class="muted">A IA lê as legendas do vídeo, encontra os momentos com mais potencial viral e entrega os cortes prontos, com título, descrição e nota.</p>
 </header>
 
 {% if not has_key %}
@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="submit-row">
-    <p class="muted">Modelo: {{ model }} · transcrição: Whisper</p>
+    <p class="muted">Modelo: {{ model }} · transcrição: legendas do YouTube</p>
     <button class="btn btn-primary" type="submit" id="go-btn" {% if not has_key %}disabled{% endif %}>{{ icon('scissors', 18) }}<span>Gerar cortes</span></button>
   </div>
   <p id="form-error" class="alert alert-error" hidden></p>
@@ -53,10 +53,9 @@
     </div>
   </div>
   <ol class="steps" id="steps">
-    <li data-step="0"><span class="step-dot"></span>Baixar áudio</li>
-    <li data-step="1"><span class="step-dot"></span>Transcrever</li>
-    <li data-step="2"><span class="step-dot"></span>Analisar com IA</li>
-    <li data-step="3"><span class="step-dot"></span>Cortar vídeos</li>
+    <li data-step="0"><span class="step-dot"></span>Ler legendas</li>
+    <li data-step="1"><span class="step-dot"></span>Analisar com IA</li>
+    <li data-step="2"><span class="step-dot"></span>Cortar vídeos</li>
   </ol>
   <div class="progress"><div class="progress-bar"></div></div>
   <p class="muted job-stage" id="p-stage"></p>

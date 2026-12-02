@@ -7,7 +7,7 @@ Suíte de ferramentas para criadores de conteúdo (Python + FastAPI + HTML/CSS).
 | Ferramenta | Status | O que faz |
 |---|---|---|
 | **Downloader** | ✅ | Baixa vídeos públicos do YouTube em qualquer qualidade disponível (até 4K/8K), só o áudio (MP3/M4A) e, opcionalmente, apenas um trecho (início/fim). |
-| **Cortes para Shorts** | ✅ | Transcreve o vídeo (Whisper), a IA escolhe os trechos com mais potencial viral (seguindo [docs/Algoritmo-YouTube-Shorts.md](docs/Algoritmo-YouTube-Shorts.md)) e entrega os cortes em MP4, no formato original, com título, descrição, hashtags e nota. |
+| **Cortes para Shorts** | ✅ | Lê as legendas do YouTube, a IA escolhe os trechos com mais potencial viral (seguindo [docs/Algoritmo-YouTube-Shorts.md](docs/Algoritmo-YouTube-Shorts.md)) e entrega os cortes em MP4, no formato original, com título, descrição, hashtags e nota. |
 
 ## Como rodar
 
@@ -23,13 +23,12 @@ python -m app                   # abre em http://127.0.0.1:8000
 
 ### Cortes para Shorts: como funciona
 
-1. Baixa só o áudio e o converte para MP3 mono leve. Se passar dos 25 MB da API, divide em partes de 20 min.
-2. Transcreve com `whisper-1`, com horário de cada frase.
-3. O modelo de `OPENAI_MODEL` recebe a transcrição e devolve os cortes via Structured Outputs: início, fim, título, descrição, hashtags, nota e motivo.
-4. O código encaixa os cortes nos limites das falas, impõe a duração mínima e máxima e remove sobreposições.
-5. Baixa só os trechos escolhidos, com corte preciso, sem baixar o vídeo inteiro.
+1. Obtém as legendas do próprio YouTube, no idioma original: a manual quando existe, senão a automática (`<idioma>-orig`). Usa o formato `json3`, que traz o horário de cada fala, e agrupa as falas em segmentos por fim de frase ou pausa.
+2. O modelo de `OPENAI_MODEL` recebe a transcrição e devolve os cortes via Structured Outputs: início, fim, título, descrição, hashtags, nota e motivo. Marcações da legenda como `[Aplausos]` e `(Laughter)` são tratadas como sinal forte.
+3. O código encaixa os cortes nos limites das falas, impõe a duração mínima e máxima e remove sobreposições.
+4. Baixa só os trechos escolhidos, com corte preciso, sem baixar o vídeo inteiro nem o áudio.
 
-Custo aproximado: US$0,006 por minuto de áudio (Whisper), mais a análise (centavos com `gpt-4.1-mini`).
+O único custo é a análise (centavos por vídeo com `gpt-4.1-mini`). Vídeos sem nenhuma legenda, nem automática, não podem ser processados.
 
 ## Estrutura
 
@@ -45,7 +44,7 @@ app/
   tools/
     __init__.py         # registro das ferramentas (menu e página inicial)
     downloader/         # router.py (páginas + API) e service.py (lógica)
-    shorts/             # service.py (pipeline), transcribe.py (Whisper), analyze.py (prompt + ajuste)
+    shorts/             # service.py (pipeline), transcript.py (legendas do YouTube), analyze.py (prompt + ajuste)
   templates/            # Jinja2 (base.html com o menu da suíte)
   static/               # CSS e JS
 storage/                # arquivos gerados (apagados após 24h e a cada reinício)
@@ -57,7 +56,7 @@ Para adicionar uma ferramenta: crie `app/tools/<nome>/` com `router.py` e `servi
 
 ### Cortes para Shorts: detectar risos e aplausos
 
-O Whisper não marca de forma confiável sons que não são fala (risos, aplausos, gritos de plateia), e esses momentos costumam ser os mais virais.
+A transcrição vem das legendas do YouTube. As manuais às vezes marcam `(Laughter)` ou `[Aplausos]`, e a IA já usa isso, mas as automáticas raramente marcam sons que não são fala (risos, aplausos, gritos de plateia). Esses momentos costumam ser os mais virais.
 
 - **Proposta:** usar um modelo de classificação de áudio treinado no AudioSet, como o AST (`MIT/ast-finetuned-audioset-10-10-0.4593`, via `transformers`), rodando localmente. As classes de interesse são *Laughter*, *Applause*, *Cheering* e *Crowd*.
 - **Integração:**

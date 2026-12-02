@@ -9,7 +9,7 @@ from app.core.config import OPENAI_MODEL
 from app.core.jobs import JobError
 from app.core.timeutils import format_timestamp
 
-from .transcribe import Segment
+from .transcript import Segment
 
 SYSTEM_PROMPT = """\
 Você é um editor especialista em YouTube Shorts. Recebe a transcrição de um vídeo longo, \
@@ -39,6 +39,13 @@ EVITE TRECHOS QUE:
 - dependem de algo que foi dito antes para fazer sentido;
 - têm pausas longas, silêncio no início ou assunto morno sem tensão;
 - são patrocínio, chamadas para se inscrever ou encerramentos.
+
+SOBRE A TRANSCRIÇÃO:
+- Vem das legendas do YouTube. Se for legenda automática, pode não ter pontuação e ter \
+pequenos erros de reconhecimento: deduza onde as frases começam e terminam pelo sentido.
+- Marcações como [Música], [Aplausos], [Risos], (Laughter), (Applause) indicam reações reais \
+do público: são um sinal forte de momento de impacto. Prefira cortes que incluam a reação \
+(começando antes da piada/revelação e terminando logo depois do riso ou aplauso).
 
 REGRAS DE TEMPO (obrigatórias):
 - Cada linha da transcrição tem o formato [início-fim] texto, em segundos.
@@ -101,12 +108,14 @@ def find_clips(
     max_duration: int,
     title: str,
     language: str | None,
+    source: str,
 ) -> list[dict[str, Any]]:
     candidates = count + max(2, count // 2)  # pede extras para sobrar após a validação
     user_prompt = (
         f"Título do vídeo: {title}\n"
         f"Duração total: {format_timestamp(duration)} ({duration:.0f}s)\n"
-        f"Idioma detectado: {language or 'desconhecido'}\n\n"
+        f"Idioma: {language or 'desconhecido'}\n"
+        f"Transcrição: legenda {source} do YouTube\n\n"
         f"Encontre os {candidates} melhores trechos, ordenados do mais forte para o mais fraco.\n"
         f"Duração de cada trecho: mínimo {min_duration}s, máximo {max_duration}s.\n\n"
         f"TRANSCRIÇÃO:\n{build_transcript(segments)}"
