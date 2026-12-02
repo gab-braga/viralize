@@ -263,6 +263,102 @@ input[type=number] {
   .score[data-level=mid] { background: #3a2a0c; color: #f0b54a; }
 }
 
+/* ---------- título e legenda ---------- */
+textarea {
+  width: 100%; padding: 12px 14px; resize: vertical; min-height: 104px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; font: inherit; line-height: 1.5;
+}
+textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.optional { font-weight: 400; color: var(--muted); }
+
+.cap-page { max-width: 760px; }
+.cap-form { display: flex; flex-direction: column; gap: 20px; }
+
+.upload-area {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 48px 24px; text-align: center; cursor: pointer;
+  background: var(--surface); border: 2px dashed var(--border); border-radius: 16px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.upload-area:hover, .upload-area:focus-visible { border-color: var(--accent); outline: none; }
+.upload-area.is-over { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
+.upload-icon {
+  width: 64px; height: 64px; margin-bottom: 8px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.upload-title { font-size: 18px; font-weight: 600; }
+.upload-or { font-size: 13px; color: var(--muted); }
+.upload-btn { pointer-events: none; margin: 4px 0 10px; }
+.upload-limits { font-size: 13px; color: var(--muted); }
+
+.file-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 16px; align-items: center; }
+.file-card.is-over { border-color: var(--accent); background: var(--accent-soft); }
+.file-preview { background: #000; border-radius: 10px; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; }
+.file-card.is-vertical { grid-template-columns: 150px minmax(0, 1fr); }
+.file-card.is-vertical .file-preview { aspect-ratio: 9 / 16; max-height: 270px; }
+.file-preview video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.file-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.file-name { font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta { font-size: 14px; font-variant-numeric: tabular-nums; }
+.file-status { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.file-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.file-status[data-kind=ok] { color: var(--success); }
+.file-status[data-kind=ok]::before { background: var(--success); }
+.file-status[data-kind=error] { color: var(--danger); }
+.file-status[data-kind=error]::before { background: var(--danger); }
+.file-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.btn-danger { color: var(--danger); }
+.btn:disabled { cursor: not-allowed; }
+
+.cap-context .label-row { display: flex; justify-content: space-between; align-items: baseline; }
+.cap-context label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.counter { font-size: 12px; font-variant-numeric: tabular-nums; }
+.cap-context .hint { margin: 0; }
+
+.btn-block { width: 100%; height: 48px; font-size: 16px; }
+
+.cap-style legend { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.cap-style .hint { margin: 2px 0 0; }
+.style-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.style-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.style-chip span {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  font-weight: 500; color: var(--text); cursor: pointer; user-select: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.style-chip span:hover { border-color: var(--muted); }
+.style-chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.style-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cap-results .results-head:first-child .section-title { margin-top: 32px; }
+.style-badge {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+}
+
+.steps-3 { grid-template-columns: repeat(3, 1fr); }
+
+.cap-results .section-title:first-child { margin-top: 32px; }
+.titles { display: flex; flex-direction: column; gap: 10px; }
+.title-card { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
+.title-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.title-text { margin: 0; font-size: 17px; line-height: 1.35; }
+.title-reason { font-size: 13px; }
+.angle {
+  align-self: flex-start; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.caption-result { padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.caption-text { white-space: pre-line; }
+.transcript { margin-top: 16px; padding: 14px 18px; }
+.transcript summary { cursor: pointer; font-weight: 600; }
+.transcript p { margin-top: 10px; font-size: 14px; white-space: pre-line; }
+
 /* ---------- responsivo ---------- */
 @media (max-width: 1000px) {
   .options, .clip { grid-template-columns: 1fr; }
@@ -277,4 +373,8 @@ input[type=number] {
   .url-form { flex-direction: column; }
   .range, .field-row { grid-template-columns: 1fr; }
   .job { flex-direction: column; align-items: stretch; }
+  .file-card, .file-card.is-vertical { grid-template-columns: 1fr; }
+  .file-card.is-vertical .file-preview { max-height: 360px; }
+  .title-card { flex-direction: column; align-items: stretch; }
+  .upload-area { padding: 32px 16px; }
 }

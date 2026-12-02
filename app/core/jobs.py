@@ -65,14 +65,28 @@ class JobManager:
         self._lock = threading.Lock()
         self._executor = ThreadPoolExecutor(max_workers=MAX_WORKERS, thread_name_prefix="job")
 
-    def submit(self, tool: str, func: Callable[..., None], *args: Any, label: str = "", **kwargs: Any) -> Job:
+    def create(self, tool: str, label: str = "") -> Job:
+        """Registra um job (com sua pasta) sem iniciar; útil para preparar arquivos antes."""
         self.cleanup_expired()
         job = Job(id=uuid.uuid4().hex[:12], tool=tool, label=label)
         job.dir.mkdir(parents=True, exist_ok=True)
         with self._lock:
             self._jobs[job.id] = job
-        self._executor.submit(self._run, job, func, args, kwargs)
         return job
+
+    def start(self, job: Job, func: Callable[..., None], *args: Any, **kwargs: Any) -> None:
+        self._executor.submit(self._run, job, func, args, kwargs)
+
+    def submit(self, tool: str, func: Callable[..., None], *args: Any, label: str = "", **kwargs: Any) -> Job:
+        job = self.create(tool, label)
+        self.start(job, func, *args, **kwargs)
+        return job
+
+    def discard(self, job_id: str) -> None:
+        with self._lock:
+            job = self._jobs.pop(job_id, None)
+        if job:
+            shutil.rmtree(job.dir, ignore_errors=True)
 
     def get(self, job_id: str, tool: str | None = None) -> Job | None:
         job = self._jobs.get(job_id)

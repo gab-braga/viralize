@@ -8,6 +8,7 @@ Suíte de ferramentas para criadores de conteúdo (Python + FastAPI + HTML/CSS).
 |---|---|---|
 | **Downloader** | ✅ | Baixa vídeos públicos do YouTube em qualquer qualidade disponível (até 4K/8K), só o áudio (MP3/M4A) e, opcionalmente, apenas um trecho (início/fim). |
 | **Cortes para Shorts** | ✅ | Lê as legendas do YouTube, a IA escolhe os trechos com mais potencial viral (seguindo [docs/Algoritmo-YouTube-Shorts.md](docs/Algoritmo-YouTube-Shorts.md)) e mostra cada trecho com prévia, título, descrição, hashtags e nota, além de links para assistir no YouTube e baixar pelo Downloader com o intervalo já preenchido. |
+| **Título e Legenda** | ✅ | Recebe o upload de um vídeo pronto (até 3 min, 500 MB) e um contexto opcional. O usuário escolhe um estilo (Automático, Comédia, Curiosidade, Impacto/Polêmica, Educativo, Inspirador, Storytelling, Emocional ou Suspense). O vídeo é transcrito com Whisper, descartando trechos inventados em áudio sem fala, e a IA gera 3 títulos (curiosidade, benefício, impacto) e uma legenda com hashtags, todos no tom do estilo. O vídeo é apagado logo após a transcrição. |
 
 ## Como rodar
 
@@ -50,6 +51,7 @@ app/
     __init__.py         # registro das ferramentas (menu e página inicial)
     downloader/         # router.py (páginas + API) e service.py (lógica)
     shorts/             # service.py (pipeline), transcript.py (legendas do YouTube), analyze.py (prompt + ajuste)
+    caption/            # router.py (upload + validação) e service.py (Whisper + geração dos textos)
   templates/            # Jinja2 (base.html com o menu da suíte)
   static/               # CSS e JS
 storage/                # arquivos gerados (apagados após 24h e a cada reinício)

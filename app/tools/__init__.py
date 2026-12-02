@@ -17,4 +17,12 @@ TOOLS = [
         "icon": "scissors",
         "available": True,
     },
+    {
+        "slug": "caption",
+        "name": "Título e Legenda",
+        "description": "Envie um vídeo pronto (até 3 min) e a IA cria títulos e legenda para viralizar no Shorts.",
+        "url": "/legenda",
+        "icon": "text",
+        "available": True,
+    },
 ]

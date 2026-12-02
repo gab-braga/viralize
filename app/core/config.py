@@ -11,6 +11,8 @@ load_dotenv(BASE_DIR / ".env")
 # OpenAI
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini").strip()
+# Transcrição de vídeos enviados (ferramenta Título e Legenda).
+OPENAI_TRANSCRIBE_MODEL = os.getenv("OPENAI_TRANSCRIBE_MODEL", "whisper-1").strip()
 
 APP_DIR = BASE_DIR / "app"
 STORAGE_DIR = BASE_DIR / "storage"  # arquivos gerados pelas ferramentas

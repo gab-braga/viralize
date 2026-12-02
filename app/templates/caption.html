@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Título e Legenda · Viralize{% endblock %}
+{% block content %}
+<div class="cap-page">
+  <header class="page-header">
+    <h1>Título e Legenda</h1>
+    <p class="muted">Envie seu Short pronto e receba 3 opções de título e uma legenda com hashtags, criadas a partir do que é falado no vídeo.</p>
+  </header>
+
+  {% if not has_key %}
+  <p class="alert alert-error">Configure <code>OPENAI_API_KEY</code> no arquivo <code>.env</code> e reinicie o servidor para usar esta ferramenta.</p>
+  {% endif %}
+
+  <form id="caption-form" class="cap-form" autocomplete="off"
+        data-max-duration="{{ max_duration }}" data-max-bytes="{{ max_mb * 1024 * 1024 }}"
+        data-has-key="{{ 'true' if has_key else 'false' }}">
+    <input type="file" id="video" accept="video/*,{{ extensions }}" hidden>
+
+    <!-- 1. Área de upload -->
+    <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Escolher vídeo para enviar">
+      <span class="upload-icon">{{ icon('upload', 28) }}</span>
+      <p class="upload-title">Arraste seu vídeo para cá</p>
+      <p class="upload-or">ou</p>
+      <span class="btn btn-primary upload-btn">Escolher arquivo</span>
+      <p class="upload-limits">MP4, MOV, WEBM ou MKV · até {{ max_duration // 60 }} minutos · até {{ max_mb }} MB</p>
+    </div>
+
+    <!-- 2. Arquivo escolhido -->
+    <div class="file-card card" id="file-card" hidden>
+      <div class="file-preview"><video id="preview" controls playsinline preload="metadata"></video></div>
+      <div class="file-info">
+        <p class="file-name" id="file-name"></p>
+        <p class="file-meta muted" id="file-meta"></p>
+        <p class="file-status" id="file-status"></p>
+        <div class="file-actions">
+          <button type="button" class="btn btn-ghost" id="change-file"><span>Trocar vídeo</span></button>
+          <button type="button" class="btn btn-ghost btn-danger" id="remove-file"><span>Remover</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Estilo -->
+    <fieldset class="field cap-style">
+      <legend>Estilo do título e da legenda</legend>
+      <div class="style-chips" role="radiogroup">
+        {% for s in styles %}
+        <label class="style-chip" title="{{ s.hint }}">
+          <input type="radio" name="style" value="{{ s.id }}" {% if s.id == default_style %}checked{% endif %}>
+          <span>{{ s.label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <p class="hint" id="style-hint"></p>
+    </fieldset>
+
+    <!-- 4. Contexto -->
+    <div class="field cap-context">
+      <div class="label-row">
+        <label for="context">Contexto <span class="optional">(opcional)</span></label>
+        <span class="muted counter"><span id="context-count">0</span>/{{ max_context }}</span>
+      </div>
+      <textarea id="context" rows="4" maxlength="{{ max_context }}"
+        placeholder="Conte do que se trata o vídeo, para quem é e o tom desejado. Ex.: receita de bolo de caneca em 2 minutos para quem mora sozinho, tom divertido."></textarea>
+      <p class="hint">Ajuda a IA a acertar o tema. Obrigatório se o vídeo não tiver fala.</p>
+    </div>
+
+    <button class="btn btn-primary btn-block" type="submit" id="go-btn" disabled>{{ icon('text', 18) }}<span>Gerar título e legenda</span></button>
+    <p id="form-error" class="alert alert-error" hidden></p>
+  </form>
+
+  <!-- Progresso -->
+  <section id="progress" class="card progress-card" hidden>
+    <ol class="steps steps-3" id="steps">
+      <li data-step="0"><span class="step-dot"></span>Enviar vídeo</li>
+      <li data-step="1"><span class="step-dot"></span>Transcrever</li>
+      <li data-step="2"><span class="step-dot"></span>Gerar textos</li>
+    </ol>
+    <div class="progress"><div class="progress-bar"></div></div>
+    <p class="muted job-stage" id="p-stage"></p>
+    <p id="p-error" class="alert alert-error" hidden></p>
+  </section>
+
+  <!-- Resultados -->
+  <section id="results" class="cap-results" hidden>
+    <div class="results-head">
+      <h2 class="section-title">Escolha um título</h2>
+      <span class="style-badge" id="r-style" hidden></span>
+    </div>
+    <div class="titles" id="titles"></div>
+
+    <h2 class="section-title">Legenda</h2>
+    <div class="card caption-result">
+      <p id="r-description" class="caption-text"></p>
+      <p id="r-hashtags" class="clip-tags"></p>
+      <button type="button" class="btn btn-primary" id="copy-caption">{{ icon('copy', 16) }}<span>Copiar legenda</span></button>
+    </div>
+
+    <details class="card transcript">
+      <summary>Ver transcrição do vídeo</summary>
+      <p id="r-transcript" class="muted"></p>
+    </details>
+  </section>
+</div>
+
+<template id="title-tpl">
+  <article class="card title-card">
+    <div class="title-main">
+      <span class="angle"></span>
+      <h3 class="title-text"></h3>
+      <p class="title-reason muted"></p>
+    </div>
+    <button type="button" class="btn btn-ghost">{{ icon('copy', 16) }}<span>Copiar</span></button>
+  </article>
+</template>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/caption.js') }}"></script>
+{% endblock %}

@@ -5,3 +5,4 @@ yt-dlp[default]>=2026.11.23
 imageio-ffmpeg>=0.5
 openai>=1.40
 python-dotenv>=1.0
+python-multipart>=0.0.9
