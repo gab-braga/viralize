@@ -4,7 +4,7 @@
 {% block content %}
 <header class="page-header">
   <h1>Cortes para Shorts</h1>
-  <p class="muted">A IA lê as legendas do vídeo, encontra os momentos com mais potencial viral e entrega os cortes prontos, com título, descrição e nota.</p>
+  <p class="muted">A IA lê as legendas do vídeo e encontra os momentos com mais potencial viral, com título, descrição e nota. Assista cada trecho e baixe os que quiser pelo Downloader.</p>
 </header>
 
 {% if not has_key %}
@@ -29,18 +29,10 @@
       <label for="max_duration">Duração máxima (s)</label>
       <input id="max_duration" name="max_duration" type="number" min="10" max="180" value="60" required>
     </div>
-    <div class="field">
-      <label for="height">Qualidade do vídeo</label>
-      <select id="height" name="height">
-        {% for q in qualities %}
-          <option value="{{ q or '' }}" {% if q == 1080 %}selected{% endif %}>{{ ("até " ~ q ~ "p") if q else "Melhor disponível" }}</option>
-        {% endfor %}
-      </select>
-    </div>
   </div>
   <div class="submit-row">
     <p class="muted">Modelo: {{ model }} · transcrição: legendas do YouTube</p>
-    <button class="btn btn-primary" type="submit" id="go-btn" {% if not has_key %}disabled{% endif %}>{{ icon('scissors', 18) }}<span>Gerar cortes</span></button>
+    <button class="btn btn-primary" type="submit" id="go-btn" {% if not has_key %}disabled{% endif %}>{{ icon('scissors', 18) }}<span>Encontrar cortes</span></button>
   </div>
   <p id="form-error" class="alert alert-error" hidden></p>
 </form>
@@ -55,7 +47,6 @@
   <ol class="steps" id="steps">
     <li data-step="0"><span class="step-dot"></span>Ler legendas</li>
     <li data-step="1"><span class="step-dot"></span>Analisar com IA</li>
-    <li data-step="2"><span class="step-dot"></span>Cortar vídeos</li>
   </ol>
   <div class="progress"><div class="progress-bar"></div></div>
   <p class="muted job-stage" id="p-stage"></p>
@@ -71,7 +62,9 @@
 
 <template id="clip-tpl">
   <article class="card clip">
-    <div class="clip-media"><video controls preload="metadata"></video></div>
+    <div class="clip-media">
+      <iframe loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
     <div class="clip-body">
       <div class="clip-top">
         <span class="score"></span>
@@ -84,7 +77,8 @@
         <p class="clip-tags"></p>
       </div>
       <div class="clip-actions">
-        <a class="btn btn-primary clip-download">{{ icon('download', 18) }}<span>Baixar</span></a>
+        <a class="btn btn-primary clip-downloader" target="_blank" rel="noopener">{{ icon('download', 18) }}<span>Abrir no Downloader</span></a>
+        <a class="btn btn-ghost clip-youtube" target="_blank" rel="noopener">{{ icon('play', 16) }}<span>Assistir no YouTube</span></a>
         <button type="button" class="btn btn-ghost" data-copy="title"><span>Copiar título</span></button>
         <button type="button" class="btn btn-ghost" data-copy="desc"><span>Copiar descrição</span></button>
       </div>

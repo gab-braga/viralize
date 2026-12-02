@@ -16,12 +16,13 @@
       if (info.thumbnail) wrap.innerHTML = `<img src="${info.thumbnail}" alt="">`;
       return;
     }
+    const startSeconds = Math.floor(state.startAt || 0);
     if (state.player && state.player.cueVideoById) {
-      state.player.cueVideoById(info.id);
-    } else {
+      state.player.cueVideoById({ videoId: info.id, startSeconds });
+    } else if (!state.player) {
       state.player = new YT.Player("player", {
         videoId: info.id,
-        playerVars: { rel: 0, modestbranding: 1 },
+        playerVars: { rel: 0, modestbranding: 1, start: startSeconds },
       });
     }
   }
@@ -29,6 +30,22 @@
   function currentPlayerTime() {
     try { return state.player && state.player.getCurrentTime ? state.player.getCurrentTime() : null; }
     catch { return null; }
+  }
+
+  // Intervalo vindo de outra ferramenta (?url=…&start=…&end=…), aplicado após buscar o vídeo.
+  const params = new URLSearchParams(location.search);
+  let presetRange = params.get("start") || params.get("end")
+    ? { start: params.get("start") || "00:00:00", end: params.get("end") || "" }
+    : null;
+
+  function applyPresetRange() {
+    if (!presetRange) return;
+    $("#use-range").checked = true;
+    $("#range").hidden = false;
+    $("#start").value = presetRange.start;
+    if (presetRange.end) $("#end").value = presetRange.end;
+    presetRange = null;
+    updateEstimate();
   }
 
   // ---------- passo 1: buscar vídeo ----------
@@ -42,7 +59,10 @@
       const info = await api("/api/downloader/info", { url });
       state.info = info;
       state.url = url;
+      // O player já abre no início do trecho pré-definido.
+      state.startAt = presetRange ? parseTime(presetRange.start) || 0 : 0;
       renderInfo(info);
+      applyPresetRange();
     } catch (err) {
       showError($("#url-error"), err.message);
     } finally {
@@ -165,6 +185,11 @@
       setLoading(btn, false);
     }
   });
+
+  if (params.get("url")) {
+    $("#url").value = params.get("url");
+    urlForm.requestSubmit();
+  }
 
   // ---------- passo 3: acompanhamento ----------
   function addJob(job, title) {

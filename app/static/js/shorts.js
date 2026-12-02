@@ -1,11 +1,10 @@
 (() => {
-  const { fmtSize, showError, api, setLoading, pollJob, copyText } = window.VZ;
+  const { showError, api, setLoading, pollJob, copyText } = window.VZ;
   const $ = (sel) => document.querySelector(sel);
   const form = $("#shorts-form");
 
   // Etapa da interface a partir do texto de estágio enviado pelo backend.
   const stepOf = (stage = "") => {
-    if (/^(Cortando|Finalizando|Concluído)/.test(stage)) return 2;
     if (/^Analisando/.test(stage)) return 1;
     return 0;
   };
@@ -22,7 +21,6 @@
       count: Number($("#count").value),
       min_duration: min,
       max_duration: max,
-      height: $("#height").value ? Number($("#height").value) : null,
     };
     const btn = $("#go-btn");
     setLoading(btn, true, "Enviando…");
@@ -51,7 +49,7 @@
     if (job.meta?.title) $("#p-title").textContent = job.meta.title;
     if (job.label) $("#p-label").textContent = job.label;
 
-    const current = job.status === "done" ? 3 : stepOf(job.stage);
+    const current = job.status === "done" ? 2 : stepOf(job.stage);
     document.querySelectorAll("#steps li").forEach((li) => {
       const step = Number(li.dataset.step);
       li.className = step < current ? "is-done" : step === current ? (job.status === "error" ? "is-error" : "is-active") : "";
@@ -88,20 +86,21 @@
 
     for (const clip of clips) {
       const el = $("#clip-tpl").content.firstElementChild.cloneNode(true);
-      const src = `/api/shorts/jobs/${job.id}/clips/${clip.index}`;
-      el.querySelector("video").src = src;
+      const frame = el.querySelector("iframe");
+      frame.src = clip.embed_url;
+      frame.title = clip.title;
       const score = el.querySelector(".score");
       score.textContent = `${clip.score}`;
       score.title = "Nota viral (0–100)";
       score.dataset.level = clip.score >= 80 ? "high" : clip.score >= 60 ? "mid" : "low";
       el.querySelector(".clip-time").textContent =
-        `${clip.start_label} → ${clip.end_label} · ${Math.round(clip.duration)}s · ${fmtSize(clip.file_size)}`;
+        `${clip.start_label} → ${clip.end_label} · ${Math.round(clip.duration)}s`;
       el.querySelector(".clip-title").textContent = clip.title;
       el.querySelector(".clip-reason").textContent = clip.reason;
       el.querySelector(".clip-desc").textContent = clip.description;
       el.querySelector(".clip-tags").textContent = clip.hashtags.join(" ");
-      const dl = el.querySelector(".clip-download");
-      dl.href = `${src}?download=true`;
+      el.querySelector(".clip-downloader").href = clip.downloader_url;
+      el.querySelector(".clip-youtube").href = clip.youtube_url;
 
       const descText = [clip.description, clip.hashtags.join(" ")].filter(Boolean).join("\n\n");
       el.querySelector("[data-copy=title]").addEventListener("click", (e) => copyText(clip.title, e.currentTarget));

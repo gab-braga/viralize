@@ -7,7 +7,7 @@ Suíte de ferramentas para criadores de conteúdo (Python + FastAPI + HTML/CSS).
 | Ferramenta | Status | O que faz |
 |---|---|---|
 | **Downloader** | ✅ | Baixa vídeos públicos do YouTube em qualquer qualidade disponível (até 4K/8K), só o áudio (MP3/M4A) e, opcionalmente, apenas um trecho (início/fim). |
-| **Cortes para Shorts** | ✅ | Lê as legendas do YouTube, a IA escolhe os trechos com mais potencial viral (seguindo [docs/Algoritmo-YouTube-Shorts.md](docs/Algoritmo-YouTube-Shorts.md)) e entrega os cortes em MP4, no formato original, com título, descrição, hashtags e nota. |
+| **Cortes para Shorts** | ✅ | Lê as legendas do YouTube, a IA escolhe os trechos com mais potencial viral (seguindo [docs/Algoritmo-YouTube-Shorts.md](docs/Algoritmo-YouTube-Shorts.md)) e mostra cada trecho com prévia, título, descrição, hashtags e nota, além de links para assistir no YouTube e baixar pelo Downloader com o intervalo já preenchido. |
 
 ## Como rodar
 
@@ -26,7 +26,12 @@ python -m app                   # abre em http://127.0.0.1:8000
 1. Obtém as legendas do próprio YouTube, no idioma original: a manual quando existe, senão a automática (`<idioma>-orig`). Usa o formato `json3`, que traz o horário de cada fala, e agrupa as falas em segmentos por fim de frase ou pausa.
 2. O modelo de `OPENAI_MODEL` recebe a transcrição e devolve os cortes via Structured Outputs: início, fim, título, descrição, hashtags, nota e motivo. Marcações da legenda como `[Aplausos]` e `(Laughter)` são tratadas como sinal forte.
 3. O código encaixa os cortes nos limites das falas, impõe a duração mínima e máxima e remove sobreposições.
-4. Baixa só os trechos escolhidos, com corte preciso, sem baixar o vídeo inteiro nem o áudio.
+4. Nada é baixado. Cada corte ganha:
+   - uma prévia embutida que toca só o trecho;
+   - um link para o YouTube no início do corte;
+   - um link para o Downloader (`/downloader?url=…&start=hh:mm:ss&end=hh:mm:ss`), que abre com o vídeo e o intervalo preenchidos.
+
+   Os tempos são arredondados para fora (início para baixo, fim para cima), para não cortar fala.
 
 O único custo é a análise (centavos por vídeo com `gpt-4.1-mini`). Vídeos sem nenhuma legenda, nem automática, não podem ser processados.
 
